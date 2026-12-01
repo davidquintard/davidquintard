@@ -16,6 +16,7 @@ Mes projets sont un terrain d’application pour construire des logiciels mainte
 | [VulcanFactory](#vulcanfactory) | Usine à sites : mener un projet web/mobile de l’idée à la production et à sa croissance | Agents IA (CLI & REST), BYOK chiffré, socle Nx/React SSR/PWA, Capacitor, SEO, CI/CD |
 | [Jobs4u](#jobs4u) | Accompagner la recherche d’emploi | Agrégation d’offres, matching, agents IA, OAuth |
 | [OryanHair](#oryanhair) | Présenter un salon et proposer une assistance vocale | React, SEO local, reconnaissance vocale, LLM, synthèse vocale |
+| [Missebony](#missebony) | Développer une plateforme de rencontres | DDD, multi-tenant, Angular SSR, messagerie temps réel |
 
 ### Infra
 
@@ -75,6 +76,22 @@ Mes projets sont un terrain d’application pour construire des logiciels mainte
 **Stack :** React · TypeScript · Vite · Tailwind CSS · shadcn/ui · Node.js/Express · Python/FastAPI · faster-whisper · Ollama · Piper · Nginx · Docker
 
 [Site](https://www.oryanhair.fr)
+
+### Missebony
+
+**Plateforme de rencontres sur un socle multi-tenant.** Une application développée dans le **monorepo Pangoria**, qui mutualise l’API et les bibliothèques métier de plusieurs sites.
+
+- **Architecture DDD** : modules par domaine — authentification, membres, profils, relations, conversations, médias et abonnements — avec cas d’usage, interfaces de repositories et adaptateurs de persistance Prisma.
+- **Multi-tenant** : contexte de site propagé par requête avec `nestjs-cls`, base PostgreSQL et bucket S3 propres à chaque site, API et code métier partagés. Les transactions utilisent le client du tenant courant.
+- **Web et mobile** : Angular, Ionic et Capacitor ; bibliothèques fonctionnelles partagées, façades applicatives et repositories HTTP injectés.
+- **Temps réel** : messagerie Socket.IO et appels audio/vidéo WebRTC avec signalisation sur socket et infrastructure TURN/STUN.
+- **SSR et référencement** : rendu serveur et génération des titres, métadonnées, URL canoniques et balises Open Graph selon la route.
+- **Traitements asynchrones et exploitation** : événements métier, files Bull/Redis, stockage Garage/S3, API documentée avec Swagger, endpoints de santé et métriques Prometheus.
+- **Évolution du produit** : gestion des offres et abonnements, adaptateurs de paiement Stripe/CinetPay en développement, tests métier et pipeline Docker/GHCR.
+
+**Stack :** Nx · TypeScript · Angular · Ionic · Capacitor · NestJS · Prisma · PostgreSQL · Redis/Bull · Socket.IO · WebRTC · Garage/S3 · Prometheus
+
+[Site](https://www.missebony.fr)
 
 ## Les pratiques que je développe au fil de ces projets
 
