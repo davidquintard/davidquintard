@@ -13,11 +13,9 @@ Mes projets sont un terrain d’application pour construire des logiciels mainte
 | Projet | Objectif | Axes techniques |
 | --- | --- | --- |
 | [Infra](#infra) | Mutualiser l’infrastructure des applications | Docker, Traefik, S3, PostgreSQL, Redis, CI/CD |
-| [Masterflow](#masterflow) | Relier diagnostic SEO, plan d’action, développement assisté et orchestration multi-LLM (BYOK) | Agents IA (CLI & REST), BYOK chiffré, analyse SEO, données Google, workflows persistants |
+| [VulcanFactory](#vulcanfactory) | Usine à sites : mener un projet web/mobile de l’idée à la production et à sa croissance | Agents IA (CLI & REST), BYOK chiffré, socle Nx/React SSR/PWA, Capacitor, SEO, CI/CD |
 | [Jobs4u](#jobs4u) | Accompagner la recherche d’emploi | Agrégation d’offres, matching, agents IA, OAuth |
-| [Intimity](#intimity) | Réunir live vidéo, contenus et boutique de créatrices | DDD, architecture hexagonale, WebRTC, transactions |
 | [OryanHair](#oryanhair) | Présenter un salon et proposer une assistance vocale | React, SEO local, reconnaissance vocale, LLM, synthèse vocale |
-| [Missebony](#missebony) | Développer une plateforme de rencontres | DDD, multi-tenant, Angular SSR, messagerie temps réel |
 
 ### Infra
 
@@ -31,24 +29,22 @@ Mes projets sont un terrain d’application pour construire des logiciels mainte
 
 **Stack :** Docker · Docker Compose · Traefik · PostgreSQL · Redis · Garage/S3 · Authelia · coturn · GitHub Actions · Shell
 
-### Masterflow
+### VulcanFactory
 
-**Analyse SEO et orchestration d’agents IA.** Une plateforme qui réunit le diagnostic de sites, la planification stratégique et le développement assisté : **analyse SEO → plan d’action → tickets**, puis **ticket → code → contrôles qualité → commit → pull request**. Le module SEO, issu de SeoMaster, partage les comptes et projets de Masterflow.
+**Usine à sites et orchestration d’agents IA.** Une plateforme conçue pour mener un projet client **de l’idée à l’exploitation** sans lui faire porter la complexité technique : **cadrage → fondation → construction → déploiement (recette / production) → croissance (SEO & médias)**.
 
-- **Diagnostic et Atelier SEO assistés par IA** : cadrage métier, qualification des concurrents, intentions de recherche et mots-clés, comparaison sémantique et plan d’action sourcé. L’Atelier SEO intègre l’optimisation de contenu et la génération de pitchs outreach assistées par IA (sorties structurées `json_schema` / `json_object`).
-- **Orchestration d’agents hybrides & passerelles BYOK** : exécution locale d’agents CLI (Antigravity, ZCode, Codex, Claude, Copilot, Cursor) et support de clés API distantes compatibles OpenAI (BYOK : OVHcloud AI Endpoints, OpenAI, Mistral, OpenRouter, Scaleway, endpoints privés vLLM).
-- **Découverte dynamique de modèles (ModelPicker)** : interrogation à chaud des catalogues distants (`GET /models`), mise en cache, composant d’interface avec filtre textuel instantané et repli sur identifiant personnalisé.
-- **Données et mesures SEO** : connecteurs Search Console, GA4, PageSpeed Insights et Google Ads Keyword Planner ; résultats de recherche via SerpAPI avec secours OpenSERP. Les synchronisations et audits exploitent les données disponibles sans inventer les sources absentes.
-- **Analyses persistantes & résilience** : worker avec bail renouvelable PostgreSQL, cadrage et preuves conservés par run, budgets de collecte et d’appels agent, réconciliation de conflits de branches Git et reprise transparente après incident.
-- **Workflow déterministe** : étapes explicites pour charger le ticket, préparer la branche, lancer l’agent, contrôler les changements et ouvrir la PR/MR avec boucle d’auto-correction bornée.
-- **Intégrations de forges et backlogs** : GitHub, GitLab et Azure DevOps ; détection du dépôt et de sa stack, analyse de dette technique et revue de PR.
-- **Sécurité & souveraineté** : chiffrement AES-256-GCM des clés API et secrets en base, protection anti-SSRF sur les URL de fournisseurs distants, isolation sous l’identité système du demandeur.
-- **Architecture modulaire** : monorepo séparant CLI, assemblage des prompts, contrats partagés, API NestJS et interface React. Suivi des exécutions et journaux en temps réel via WebSocket.
-- **Livraison** : tests automatisés, images Docker identifiées par le SHA du commit, tests de démarrage des images avant publication dans GHCR et contrôles après déploiement.
+- **Cadrage et plan unique** : capture de l’idée (`intake`) et plan d’action unifié alimenté par quatre sources (fiche d’idée, analyse de code, diagnostic SEO, contenus), découpé en lots exécutables jusqu’à la PR/MR et au déploiement.
+- **Fondation déterministe sans agent** : génération de socles Nx, sites React / React Router (pré-rendu statique ou SSR par projet, PWA installable), identité visuelle, configuration Nginx, pipelines CI/CD et déploiement automatisé sur VPS.
+- **Déclinaison mobile & Play Store** : encapsulation des sites en application Android via **Capacitor** (`vulcan mobile add`), signature des builds release (AAB) en CI et publication sur le **Google Play Store** depuis l’interface.
+- **Orchestration d’agents hybrides & passerelles BYOK** : exécution d’agents CLI (Antigravity, Claude, Codex, Copilot, Cursor, ZCode) via un workflow déterministe (CLI `vulcan`, terminal web et API HTTP) et support de clés API distantes compatibles OpenAI (BYOK : OVHcloud AI Endpoints, OpenAI, Mistral, OpenRouter, Scaleway, vLLM).
+- **Croissance : SEO & Médiathèque** : diagnostic SEO persistant en six étapes, connecteurs Search Console, GA4, PageSpeed Insights, Google Ads Keyword Planner et SerpAPI/OpenSERP ; gestion de médiathèque, recherche d’images, génération vidéo et publication sociale.
+- **Qualité et garde-fous** : boucles de contrôle (lint, typecheck, tests unitaires, intégration PostgreSQL, E2E Playwright, cliquet de couverture), moteur de prérequis (`readiness`) et suivi temps réel via WebSocket.
+- **Multi-organisations, forges et sécurité** : séparation par client/organisation, intégrations GitHub, GitLab et Azure DevOps, chiffrement AES-256-GCM des secrets, protection anti-SSRF et sauvegardes automatisées.
+- **Architecture modulaire** : monorepo Nx/workspaces regroupant CLI (`packages/cli`), assemblage de prompts (`packages/server`), contrats partagés, détection de stack, cœur SEO, cœur média, API NestJS et interface React/Tailwind.
 
-**Stack :** JavaScript ESM · TypeScript · Node.js · NestJS · React · Vite · Prisma · PostgreSQL · WebSocket · OpenAI API · Search Console · GA4 · PageSpeed Insights · Google Ads · SerpAPI/OpenSERP · Docker · GitHub Actions
+**Stack :** TypeScript · Node.js · NestJS · React · React Router (SSR/PWA) · Vite · Tailwind CSS · Prisma · PostgreSQL · Capacitor · WebSocket · OpenAI API · Search Console · GA4 · PageSpeed Insights · Google Ads · SerpAPI/OpenSERP · Docker · Playwright · GitHub Actions
 
-[Site](https://masterflow.dev)
+[Site](https://vulcanfactory.fr)
 
 ### Jobs4u
 
@@ -65,24 +61,6 @@ Mes projets sont un terrain d’application pour construire des logiciels mainte
 
 [Site](https://jobs4u.fr)
 
-### Intimity
-
-**Plateforme de créatrices et de live vidéo.** Une plateforme adulte en développement réunissant profils de créatrices, diffusion en direct, messagerie, contenus premium et boutique, avec un back-office de modération.
-
-- **DDD et architecture hexagonale** : contextes métier explicites — identité, portefeuille, cam, médias, boutique, modération — avec domaine, cas d’usage, ports et adaptateurs. Les règles métier sont séparées de la persistance et des fournisseurs externes.
-- **Modélisation transactionnelle** : agrégat de portefeuille, objets valeur pour les crédits, invariant de solde positif ou nul, clés d’idempotence et gestion des conflits de concurrence pour éviter les doubles débits.
-- **Temps réel** : diffusion WebRTC via **LiveKit auto-hébergé** et événements SSE pour les interactions ; séparation entre les règles des salles et l’adaptateur vidéo.
-- **Front structuré par contexte** : bibliothèques Angular chargées à la demande, ports injectables, adaptateurs HTTP/SSE/LiveKit et état en signals. Site en SSR et back-office en SPA.
-- **Médias et traitements différés** : stockage dans un bucket S3 privé, conversion des fichiers en arrière-plan, modération et file d’emails avec pg-boss ; envoi par Amazon SES.
-- **Contrôles d’accès** : sessions révocables, TOTP obligatoire pour les administrateurs, intégrations de vérification d’âge et d’identité, journal des décisions de modération.
-- **Qualité** : tests du domaine et des cas d’usage, tests d’intégration PostgreSQL, parcours Playwright et pipeline vérifiant types, migrations et démarrage réel.
-
-Les parcours de paiement et de vérification d’identité dépendent aussi de l’activation des prestataires concernés.
-
-**Stack :** Nx · TypeScript · Angular · NestJS · Prisma · PostgreSQL · LiveKit/WebRTC · SSE · Garage/S3 · pg-boss · Amazon SES · Playwright
-
-[Site](https://intimity.fr)
-
 ### OryanHair
 
 **Site métier et assistant vocal IA.** Un site de salon de coiffure associant présentation des prestations, référencement local et assistant vocal capable de répondre à partir des informations du salon.
@@ -97,22 +75,6 @@ Les parcours de paiement et de vérification d’identité dépendent aussi de l
 **Stack :** React · TypeScript · Vite · Tailwind CSS · shadcn/ui · Node.js/Express · Python/FastAPI · faster-whisper · Ollama · Piper · Nginx · Docker
 
 [Site](https://www.oryanhair.fr)
-
-### Missebony
-
-**Plateforme de rencontres sur un socle multi-tenant.** Une application développée dans le **monorepo Pangoria**, qui mutualise l’API et les bibliothèques métier de plusieurs sites.
-
-- **Architecture DDD** : modules par domaine — authentification, membres, profils, relations, conversations, médias et abonnements — avec cas d’usage, interfaces de repositories et adaptateurs de persistance Prisma.
-- **Multi-tenant** : contexte de site propagé par requête avec `nestjs-cls`, base PostgreSQL et bucket S3 propres à chaque site, API et code métier partagés. Les transactions utilisent le client du tenant courant.
-- **Web et mobile** : Angular, Ionic et Capacitor ; bibliothèques fonctionnelles partagées, façades applicatives et repositories HTTP injectés.
-- **Temps réel** : messagerie Socket.IO et appels audio/vidéo WebRTC avec signalisation sur socket et infrastructure TURN/STUN.
-- **SSR et référencement** : rendu serveur et génération des titres, métadonnées, URL canoniques et balises Open Graph selon la route.
-- **Traitements asynchrones et exploitation** : événements métier, files Bull/Redis, stockage Garage/S3, API documentée avec Swagger, endpoints de santé et métriques Prometheus.
-- **Évolution du produit** : gestion des offres et abonnements, adaptateurs de paiement Stripe/CinetPay en développement, tests métier et pipeline Docker/GHCR.
-
-**Stack :** Nx · TypeScript · Angular · Ionic · Capacitor · NestJS · Prisma · PostgreSQL · Redis/Bull · Socket.IO · WebRTC · Garage/S3 · Prometheus
-
-[Site](https://www.missebony.fr)
 
 ## Les pratiques que je développe au fil de ces projets
 
